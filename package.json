@@ -1,0 +1,48 @@
+{
+  "name": "desktop-cat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny macOS desktop pet cat",
+  "main": "main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "assets": ".venv/bin/python scripts/process_assets.py ../images",
+    "icon": ".venv/bin/python scripts/make_icon.py",
+    "pack": "electron-builder --mac --arm64",
+    "dist": "electron-builder --mac --arm64",
+    "dist:x64": "electron-builder --mac --x64",
+    "dist:all": "electron-builder --mac --arm64 --x64"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.zongren.desktopcat",
+    "productName": "Desktop Cat",
+    "afterPack": "scripts/after-pack.js",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "identity": null,
+      "target": [
+        "dmg"
+      ]
+    },
+    "dmg": {
+      "title": "Desktop Cat ${version}"
+    }
+  }
+}

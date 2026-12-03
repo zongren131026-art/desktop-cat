@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self' file:" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Desktop Cat</title>
+</head>
+<body>
+  <div id="stage">
+    <div id="bubble" aria-live="polite"></div>
+    <div id="pet" class="state-idle">
+      <img class="layer idle"  src="../assets/sprites/cat-idle.png"  alt="" draggable="false" />
+      <img class="layer eat"   src="../assets/sprites/cat-eat.png"   alt="" draggable="false" />
+      <img class="layer happy" src="../assets/sprites/cat-happy.png" alt="" draggable="false" />
+      <img class="layer sleep" src="../assets/sprites/cat-sleep.png" alt="" draggable="false" />
+      <img class="layer walk"  src="../assets/sprites/cat-walk.png"  alt="" draggable="false" />
+      <img class="layer drag"  src="../assets/sprites/cat-drag.png"  alt="" draggable="false" />
+    </div>
+    <div id="zzz" aria-hidden="true">
+      <span>z</span><span>Z</span><span>z</span>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
